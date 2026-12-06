@@ -29,4 +29,4 @@ jobs:
            -Dsonar.host.url=http://13.201.69.147:9000 \
            -Dsonar.token=sqp_7210f68df008a4e99e1b08dc543fec4e9750c89c
       - name: deplyment
-        run: mvn deploy
+        run: mvn -s settings.xml deploy
