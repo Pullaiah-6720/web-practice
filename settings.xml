@@ -1,7 +1,7 @@
 <settings>
     <servers>
         <server>
-            <id>nexus-releases</id>
+            <id>maven-releases</id>
             <username>admin</username>
             <password>Admin@123456</password>
         </server>
