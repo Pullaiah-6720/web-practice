@@ -1,5 +1,5 @@
 name: actions
-on: workflow_dispatch
+on: push
 jobs:
   job-1:
     runs-on: ubuntu-latest
@@ -22,11 +22,15 @@ jobs:
           name: artifact-maven
           path: target/*.war
       - name: sonarqube analysis
+        env:
+          sonar_tocken: ${{secrets.SONAR_TOCKEN}}
+          PROJECTKEY: ${{secrets.PROJECTKEY}}
+          sonar_url: ${{secrets.HOST_URL}}
         run: |
           mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-           -Dsonar.projectKey=pr \
+           -Dsonar.projectKey=${{env.PROJECTKEY}} \
            -Dsonar.projectName='pr' \
-           -Dsonar.host.url=http://13.201.69.147:9000 \
-           -Dsonar.token=sqp_7210f68df008a4e99e1b08dc543fec4e9750c89c
+           -Dsonar.host.url=${{env.sonar_url}} \
+           -Dsonar.token=${{env.sonar_tocken}}
       - name: deplyment
         run: mvn -s settings.xml deploy
