@@ -1,5 +1,5 @@
 name: actions
-on: push
+on: workflow_dispatch
 jobs:
   job-1:
     runs-on: ubuntu-latest
@@ -33,4 +33,7 @@ jobs:
            -Dsonar.host.url=${{env.sonar_url}} \
            -Dsonar.token=${{env.sonar_tocken}}
       - name: deplyment
+        env:
+          nexus_password: ${{secrets.NEXUS_PASSWORD}}
+          nexus_username: ${{secrets.NEXUS_USERNAME}}
         run: mvn -s settings.xml deploy
