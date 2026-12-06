@@ -21,4 +21,10 @@ jobs:
         with:
           name: artifact-maven
           path: target/*.war
-          retention-days: 7
+      - name: sonarqube analysis
+        run: |
+          mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+          -Dsonar.projectKey=pr \
+          -Dsonar.projectName='pr' \
+          -Dsonar.host.url=http://13.201.69.147:9000 \  
+          -Dsonar.token=sqp_6ca55586f773d26edb07632bb0cace041d9f1465
